@@ -1,0 +1,25 @@
+// Smart Helmet - Vibration Sensor with LED Alert
+
+int sensorPin = 2;       // Vibration sensor input pin
+int ledPin = 13;         // LED output pin
+int sensorValue = 0;     // Variable to store the value read from the sensor
+
+void setup() {
+  pinMode(sensorPin, INPUT);   // Set the vibration sensor pin as input
+  pinMode(ledPin, OUTPUT);     // Set the LED pin as output
+  Serial.begin(9600);          // Initialize serial communication at 9600 bps
+}
+
+void loop() {
+  sensorValue = digitalRead(sensorPin);  // Read the value from the vibration sensor
+  Serial.println(sensorValue);           // Print sensor value for debugging
+
+  if (sensorValue == HIGH) {             // If vibration is detected
+    digitalWrite(ledPin, HIGH);          // Turn ON LED
+    Serial.println("Vibration detected!");
+  } else {
+    digitalWrite(ledPin, LOW);           // Turn OFF LED
+  }
+
+  delay(100); // Short delay for stability
+}
